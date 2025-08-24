@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intelligent Mock Interview Assistant - Design Report</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2b6cb0, #2c5282);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      animation: fadeInDown 1.5s ease-in-out;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.1);
+    }
+
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transform: translateY(40px);
+      opacity: 0;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    section:nth-child(even) {
+      animation-delay: 0.3s;
+    }
+
+    section:nth-child(odd) {
+      animation-delay: 0.6s;
+    }
+
+    h2 {
+      color: #2b6cb0;
+      border-left: 5px solid #2b6cb0;
+      padding-left: 10px;
+      margin-bottom: 10px;
+    }
+
+    ul, ol {
+      margin-left: 20px;
+    }
+
+    li {
+      margin: 5px 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    li:hover {
+      transform: translateX(5px);
+      color: #2b6cb0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2c5282;
+      color: white;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Intelligent Mock Interview Assistant - Design Report</h1>
+    <nav>
+      <a href="#intro">Introduction</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#features">Features</a>
+      <a href="#dataflow">Data Flow</a>
+      <a href="#security">Security</a>
+      <a href="#deployment">Deployment</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+  </header>
+
+  <section id="intro">
+    <h2>1. Introduction</h2>
+    <p>
+      The Intelligent Mock Interview Assistant leverages Amazon Q CLI and MCP to streamline recruitment.
+      It automates resume parsing, generates personalized interview questions, collects candidate responses,
+      evaluates performance, and recommends best-fit job domains with live job postings.
+    </p>
+  </section>
+
+  <section id="architecture">
+    <h2>2. System Architecture</h2>
+    <ul>
+      <li><b>Frontend:</b> Candidate interface (browser/mobile) for resume upload, voice recording, and feedback view.</li>
+      <li><b>Backend:</b> Node.js/Python services powered by Amazon Q CLI + MCP for NLP and evaluation.</li>
+      <li><b>Database:</b> Stores candidate profiles, parsed resumes, responses, scores.</li>
+      <li><b>External APIs:</b> Job posting APIs, ATS keyword databases.</li>
+    </ul>
+  </section>
+
+  <section id="features">
+    <h2>3. Core Features</h2>
+    <ul>
+      <li>Resume parsing (PDF/DOCX → Skills, Experience, ATS Keywords)</li>
+      <li>Role-specific question generation</li>
+      <li>Voice-based answer collection (Speech-to-Text)</li>
+      <li>Automated scoring + feedback</li>
+      <li>Best-fit domain prediction</li>
+      <li>Live job fetching from APIs</li>
+    </ul>
+  </section>
+
+  <section id="dataflow">
+    <h2>4. Data Flow</h2>
+    <ol>
+      <li>Candidate uploads resume.</li>
+      <li>System extracts structured data (skills, keywords, experience).</li>
+      <li>Generates interview questions dynamically.</li>
+      <li>Collects voice answers → converts to text.</li>
+      <li>Scores and provides feedback.</li>
+      <li>Maps candidate to job domains.</li>
+      <li>Fetches live job postings.</li>
+    </ol>
+  </section>
+
+  <section id="security">
+    <h2>5. Security</h2>
+    <ul>
+      <li>Resume & voice data encrypted at rest & in transit.</li>
+      <li>Role-based access for recruiters vs candidates.</li>
+      <li>Compliance with GDPR & data retention rules.</li>
+    </ul>
+  </section>
+
+  <section id="deployment">
+    <h2>6. Deployment</h2>
+    <ul>
+      <li>Frontend: GitHub Pages / S3 hosting</li>
+      <li>Backend: AWS Lambda + API Gateway</li>
+      <li>Database: DynamoDB / RDS</li>
+      <li>CI/CD: GitHub Actions</li>
+    </ul>
+  </section>
+
+  <section id="roadmap">
+    <h2>7. Roadmap</h2>
+    <ol>
+      <li>MVP – Resume Parsing + Question Generation</li>
+      <li>Phase 2 – Voice Answer + Scoring</li>
+      <li>Phase 3 – Domain Mapping + Job API Integration</li>
+      <li>Phase 4 – Advanced AI Feedback & Analytics</li>
+    </ol>
+  </section>
+
+  <footer>
+    &copy; 2025 Intelligent Mock Interview Assistant | Design Report
+  </footer>
+
+</body>
+</html>
